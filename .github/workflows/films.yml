@@ -1,0 +1,32 @@
+name: Recent films
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '19 */6 * * *'
+  push:
+    paths: ['index.html']
+permissions:
+  contents: write
+  pages: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import urllib.request as u, xml.etree.ElementTree as ET, json
+          feed=ET.fromstring(u.urlopen('https://letterboxd.com/statticus19/rss/',timeout=20).read())
+          films=[i.findtext('title') for i in feed.findall('channel/item') if '/film/' in i.findtext('link','')]
+          if films:
+              open('films.json','w').write(json.dumps(films[:3]))
+          PY
+          git add -A films.json
+          git diff --cached --quiet && exit 0
+          git config user.name github-actions
+          git config user.email github-actions[bot]@users.noreply.github.com
+          git commit -m "Refresh film diary"
+          git push
+          gh api --method POST repos/$GITHUB_REPOSITORY/pages/builds
+        env:
+          GH_TOKEN: ${{ github.token }}
