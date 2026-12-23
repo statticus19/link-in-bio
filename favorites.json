@@ -75,53 +75,43 @@
     "Albums": [
       {
         "title": "How to Socialise & Make Friends",
-        "artist": "Camp Cope",
-        "rank": 1
+        "artist": "Camp Cope"
       },
       {
         "title": "Lavender",
-        "artist": "Half Waif",
-        "rank": 2
+        "artist": "Half Waif"
       },
       {
         "title": "soil",
-        "artist": "serpentwithfeet",
-        "rank": 3
+        "artist": "serpentwithfeet"
       },
       {
         "title": "Us",
-        "artist": "Empress Of",
-        "rank": 4
+        "artist": "Empress Of"
       },
       {
         "title": "Palms",
-        "artist": "Thrice",
-        "rank": 5
+        "artist": "Thrice"
       },
       {
         "title": "Can’t Wake Up",
-        "artist": "Shakey Graves",
-        "rank": 6
+        "artist": "Shakey Graves"
       },
       {
         "title": "Golden Hour",
-        "artist": "Kacey Musgraves",
-        "rank": 7
+        "artist": "Kacey Musgraves"
       },
       {
         "title": "C’est La Vie",
-        "artist": "Phosphorescent",
-        "rank": 8
+        "artist": "Phosphorescent"
       },
       {
         "title": "Dark All Day",
-        "artist": "Gunship",
-        "rank": 9
+        "artist": "Gunship"
       },
       {
         "title": "LP5000",
-        "artist": "Restorations",
-        "rank": 10
+        "artist": "Restorations"
       }
     ],
     "Movies": [
@@ -150,53 +140,43 @@
     "Albums": [
       {
         "title": "Gold & Grey",
-        "artist": "Baroness",
-        "rank": 1
+        "artist": "Baroness"
       },
       {
         "title": "Birth of Violence",
-        "artist": "Chelsea Wolfe",
-        "rank": 2
+        "artist": "Chelsea Wolfe"
       },
       {
         "title": "Like the River Loves the Sea",
-        "artist": "Joan Shelley",
-        "rank": 3
+        "artist": "Joan Shelley"
       },
       {
         "title": "Blushing",
-        "artist": "Copeland",
-        "rank": 4
+        "artist": "Copeland"
       },
       {
         "title": "Essentials",
-        "artist": "Patio",
-        "rank": 5
+        "artist": "Patio"
       },
       {
         "title": "amo",
-        "artist": "Bring Me the Horizon",
-        "rank": 6
+        "artist": "Bring Me the Horizon"
       },
       {
         "title": "Dimly Lit",
-        "artist": "From Indian Lakes",
-        "rank": 7
+        "artist": "From Indian Lakes"
       },
       {
         "title": "It Won’t Be Like This All the Time",
-        "artist": "The Twilight Sad",
-        "rank": 8
+        "artist": "The Twilight Sad"
       },
       {
         "title": "Tides of a Teardrop",
-        "artist": "Mandolin Orange",
-        "rank": 9
+        "artist": "Mandolin Orange"
       },
       {
         "title": "Surviving",
-        "artist": "Jimmy Eat World",
-        "rank": 10
+        "artist": "Jimmy Eat World"
       }
     ],
     "Games": [
