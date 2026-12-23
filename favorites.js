@@ -1,12 +1,23 @@
 (async function(){
  const archive=document.querySelector('#archive'), reel=document.querySelector('#reel')
  const el=(tag,value='')=>{const node=document.createElement(tag);node.textContent=value;return node}
- function art(row,item){
-   if(item.art==null)return
-   const cover=el('div')
+ const artwork=new Map()
+ function art(row,item,group){
+   if(!artwork.has(group)){
+     artwork.set(group,fetch('art/'+group+'.json').then(r=>r.ok?r.json():{}).catch(()=>({})))
+   }
+   const cover=el('img')
+   cover.alt=''
    cover.className='cover'
-   cover.style.setProperty('--pos',item.art*100/9+'%')
+   cover.style.cssText='height:auto;aspect-ratio:auto;object-fit:contain'
+   cover.hidden=true
+   cover.onload=()=>{cover.hidden=false}
    row.append(cover)
+   artwork.get(group).then(images=>{
+     const src=images[item.title]
+     if(typeof src==='string' && src.startsWith('data:image/webp;base64,'))cover.src=src
+     else cover.remove()
+   })
  }
  try{
  const response=await fetch('favorites.json',{cache:'no-cache'})
@@ -29,7 +40,7 @@
        for(const item of items){
          const row=el('li'),copy=el('div')
          if(item.rank)row.append(el('small','#'+item.rank))
-         art(row,item)
+         art(row,item,type==='Games'?'games':year.value)
          copy.append(el('strong',item.title),item.artist||'')
          row.append(copy);list.append(row)
        }
@@ -61,7 +72,7 @@
    index=(index+delta+picks.length)%picks.length
    const item=picks[index],copy=el('div')
    link.href='favorites.html?year='+item.year+'&category='+type
-   slide.replaceChildren();art(slide,item)
+   slide.replaceChildren();art(slide,item,type==='Games'?'games':item.year)
    copy.append(el('small',item.year+' · '+(index+1)+' / '+picks.length),el('h2',item.title),item.artist||'')
    slide.append(copy)
  }
