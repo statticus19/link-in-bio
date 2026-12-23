@@ -13,10 +13,11 @@
    cover.hidden=true
    cover.onload=()=>{cover.hidden=false}
    row.append(cover)
-   artwork.get(group).then(images=>{
+   return artwork.get(group).then(images=>{
      const src=images[item.title]
      if(typeof src==='string' && src.startsWith('data:image/webp;base64,'))cover.src=src
-     else cover.remove()
+     else {cover.remove();return}
+     return cover.decode().then(()=>cover.hidden=false,()=>cover.remove())
    })
  }
  try{
@@ -65,46 +66,59 @@
  const available=years.filter(y=>db[y][type]?.length)
  const picks=(type==='Albums'?available.slice(0,1):available).flatMap(year=>db[year][type].map(item=>({...item,year})))
  if(!picks.length)return
- let index=0,timer,start
- const link=el('a','View archive →'),slide=el('article'),prev=el('button','←'),next=el('button','→'),toggle=el('button','Play')
+ let index=0,timer,start,slide=el('article')
+ const link=el('a','View archive →'),prev=el('button','←'),next=el('button','→'),toggle=el('button','Play')
  prev.setAttribute('aria-label','Previous favorite');next.setAttribute('aria-label','Next favorite')
  const stage=el('div')
- stage.style.cssText='position:relative;display:flow-root'
+ stage.style.cssText='position:relative;display:flow-root;overflow:hidden;clear:both'
  stage.append(slide)
  reel.append(link,el('small','Favorite '+type),stage)
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
- let outgoing
- function show(delta){
+ let request=0,finish
+ async function show(delta){
+   const id=++request
    index=(index+delta+picks.length)%picks.length
-   const item=picks[index],copy=el('div')
-   link.href='favorites.html?year='+item.year+'&category='+type
-   outgoing?.remove()
-   if(delta && !reduced.matches && slide.animate){
-     const old=slide.cloneNode(true)
-     outgoing=old
-     old.setAttribute('aria-hidden','true')
-     old.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:1'
-     stage.append(old)
-     const fade=old.animate([{opacity:1},{opacity:0}],{duration:520,easing:'ease-in-out',fill:'forwards'})
-     fade.onfinish=()=>old.remove()
-   }
-   slide.replaceChildren();art(slide,item,type==='Games'?'games':item.year)
+   const item=picks[index],copy=el('div'),incoming=el('article')
    copy.append(el('small',item.year+' · '+(index+1)+' / '+picks.length),el('h2',item.title),item.artist||'')
-   slide.append(copy)
+   const ready=art(incoming,item,type==='Games'?'games':item.year)
+   incoming.append(copy)
+   if(delta)await ready
+   if(request!==id)return
+   finish?.()
+   link.href='favorites.html?year='+item.year+'&category='+type
+   const old=slide
+   slide=incoming
+   if(!delta || reduced.matches || !slide.animate){stage.replaceChildren(slide);return}
+   const height=stage.offsetHeight
+   old.setAttribute('aria-hidden','true')
+   old.style.cssText='position:absolute;top:0;left:0;width:100%;box-sizing:border-box'
+   stage.append(slide)
+   const distance=delta*(stage.clientWidth+16)
+   const timing={duration:850,easing:'cubic-bezier(.42,0,.22,1)',fill:'both'}
+   const move=(node,x,y)=>node.animate([x,y].map(n=>({transform:'translateX('+n+'px)'})),timing)
+   const animations=[move(old,0,-distance),move(slide,distance,0),
+     stage.animate([{height:height+'px'},{height:stage.offsetHeight+'px'}],timing)]
+   const done=finish=()=>{
+     if(done!==finish)return
+     finish=null
+     old.remove()
+     animations.forEach(a=>a.cancel())
+   }
+   animations[1].onfinish=done
  }
  function play(on){
    clearInterval(timer);timer=null
    if(on)timer=setInterval(()=>{if(!document.hidden)show(1)},8000)
    toggle.textContent=on?'Pause':'Play'
-   slide.setAttribute('aria-live',on?'off':'polite')
+   stage.setAttribute('aria-live',on?'off':'polite')
  }
  function step(d){if(timer)play(true);show(d)}
  if(picks.length>1){
    reel.append(prev,next,toggle)
    prev.onclick=()=>step(-1);next.onclick=()=>step(1);toggle.onclick=()=>play(!timer)
-   slide.ontouchstart=e=>start=e.touches[0].clientX
-   slide.ontouchend=e=>{const dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>45)step(dx<0?1:-1)}
-   play(true)
+   stage.ontouchstart=e=>start=e.touches[0].clientX
+   stage.ontouchend=e=>{const dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>45)step(dx<0?1:-1)}
+   play(!reduced.matches)
  }
  show(0);reel.hidden=false
  }catch(error){if(archive)archive.textContent='Couldn’t load favorites. Please refresh to try again.';console.error(error)}
