@@ -1,0 +1,503 @@
+{
+  "2018": {
+    "Albums": [
+      {
+        "title": "How to Socialise & Make Friends",
+        "artist": "Camp Cope",
+        "rank": 1
+      },
+      {
+        "title": "Lavender",
+        "artist": "Half Waif",
+        "rank": 2
+      },
+      {
+        "title": "soil",
+        "artist": "serpentwithfeet",
+        "rank": 3
+      },
+      {
+        "title": "Us",
+        "artist": "Empress Of",
+        "rank": 4
+      },
+      {
+        "title": "Palms",
+        "artist": "Thrice",
+        "rank": 5
+      },
+      {
+        "title": "Can’t Wake Up",
+        "artist": "Shakey Graves",
+        "rank": 6
+      },
+      {
+        "title": "Golden Hour",
+        "artist": "Kacey Musgraves",
+        "rank": 7
+      },
+      {
+        "title": "C’est La Vie",
+        "artist": "Phosphorescent",
+        "rank": 8
+      },
+      {
+        "title": "Dark All Day",
+        "artist": "Gunship",
+        "rank": 9
+      },
+      {
+        "title": "LP5000",
+        "artist": "Restorations",
+        "rank": 10
+      }
+    ],
+    "Movies": [
+      {
+        "title": "American Animals"
+      }
+    ],
+    "Podcasts": [
+      {
+        "title": "Ologies",
+        "artist": "Alie Ward"
+      }
+    ],
+    "TV": [
+      {
+        "title": "The Good Place"
+      }
+    ]
+  },
+  "2019": {
+    "Albums": [
+      {
+        "title": "Gold & Grey",
+        "artist": "Baroness",
+        "rank": 1
+      },
+      {
+        "title": "Birth of Violence",
+        "artist": "Chelsea Wolfe",
+        "rank": 2
+      },
+      {
+        "title": "Like the River Loves the Sea",
+        "artist": "Joan Shelley",
+        "rank": 3
+      },
+      {
+        "title": "Blushing",
+        "artist": "Copeland",
+        "rank": 4
+      },
+      {
+        "title": "Essentials",
+        "artist": "Patio",
+        "rank": 5
+      },
+      {
+        "title": "amo",
+        "artist": "Bring Me the Horizon",
+        "rank": 6
+      },
+      {
+        "title": "Dimly Lit",
+        "artist": "From Indian Lakes",
+        "rank": 7
+      },
+      {
+        "title": "It Won’t Be Like This All the Time",
+        "artist": "The Twilight Sad",
+        "rank": 8
+      },
+      {
+        "title": "Tides of a Teardrop",
+        "artist": "Mandolin Orange",
+        "rank": 9
+      },
+      {
+        "title": "Surviving",
+        "artist": "Jimmy Eat World",
+        "rank": 10
+      }
+    ]
+  },
+  "2020": {
+    "Albums": [
+      {
+        "title": "Brave Faces Everyone",
+        "artist": "Spanish Love Songs"
+      },
+      {
+        "title": "The Caretaker",
+        "artist": "Half Waif"
+      },
+      {
+        "title": "You and I",
+        "artist": "O’Brother"
+      },
+      {
+        "title": "Pleasure Vision",
+        "artist": "Bacchae"
+      },
+      {
+        "title": "The Soft Ache and the Moon",
+        "artist": "Richard Edwards"
+      },
+      {
+        "title": "RTJ4",
+        "artist": "Run the Jewels"
+      },
+      {
+        "title": "Some Kind of Peace",
+        "artist": "Ólafur Arnalds"
+      },
+      {
+        "title": "May Our Chambers Be Full",
+        "artist": "Emma Ruth Rundle & Thou"
+      },
+      {
+        "title": "Nothing as the Ideal",
+        "artist": "All Them Witches"
+      },
+      {
+        "title": "Punisher",
+        "artist": "Phoebe Bridgers"
+      }
+    ],
+    "More": [
+      {
+        "title": "Haunted Painting",
+        "artist": "Sad13"
+      },
+      {
+        "title": "Shore",
+        "artist": "Fleet Foxes"
+      },
+      {
+        "title": "A Celebration of Endings",
+        "artist": "Biffy Clyro"
+      },
+      {
+        "title": "Don’t Bleed",
+        "artist": "Le Butcherettes"
+      },
+      {
+        "title": "Ajai",
+        "artist": "Serengeti"
+      },
+      {
+        "title": "Melee",
+        "artist": "Dogleg"
+      },
+      {
+        "title": "真っ黒",
+        "artist": "tricot"
+      },
+      {
+        "title": "Ohms",
+        "artist": "Deftones"
+      },
+      {
+        "title": "Picture of You",
+        "artist": "Madeline Kenney"
+      },
+      {
+        "title": "Song for Our Daughter",
+        "artist": "Laura Marling"
+      },
+      {
+        "title": "Every Bad",
+        "artist": "Porridge Radio"
+      },
+      {
+        "title": "WOMB",
+        "artist": "Purity Ring"
+      },
+      {
+        "title": "Big Bad",
+        "artist": "Mansions"
+      },
+      {
+        "title": "Harkin",
+        "artist": "Harkin"
+      }
+    ]
+  },
+  "2021": {
+    "Albums": [
+      {
+        "title": "Death of a Cheerleader",
+        "artist": "Pom Pom Squad"
+      },
+      {
+        "title": "Animal",
+        "artist": "LUMP"
+      },
+      {
+        "title": "Bloodmoon: I",
+        "artist": "Converge & Chelsea Wolfe"
+      },
+      {
+        "title": "Parallel Timeline",
+        "artist": "Slothrust"
+      },
+      {
+        "title": "Screen Violence",
+        "artist": "CHVRCHES"
+      },
+      {
+        "title": "The Hope List",
+        "artist": "Lonely the Brave"
+      },
+      {
+        "title": "Head of Roses",
+        "artist": "Flock of Dimes"
+      },
+      {
+        "title": "The Million Masks of God",
+        "artist": "Manchester Orchestra"
+      },
+      {
+        "title": "Horizons/East",
+        "artist": "Thrice"
+      },
+      {
+        "title": "Eternal Blue",
+        "artist": "Spiritbox"
+      }
+    ],
+    "More": [
+      {
+        "title": "Deacon",
+        "artist": "serpentwithfeet"
+      },
+      {
+        "title": "The Lovehate Mixtape",
+        "artist": "snake eyes"
+      },
+      {
+        "title": "Out of the Sky",
+        "artist": "Salt Creek"
+      },
+      {
+        "title": "Second Line",
+        "artist": "Dawn Richard"
+      },
+      {
+        "title": "Engine of Hell",
+        "artist": "Emma Ruth Rundle"
+      },
+      {
+        "title": "Earth Is a Black Hole",
+        "artist": "Teenage Wrist"
+      },
+      {
+        "title": "Jubilee",
+        "artist": "Japanese Breakfast"
+      },
+      {
+        "title": "2X1=4",
+        "artist": "F.S. Blumm & Nils Frahm"
+      },
+      {
+        "title": "Watchhouse",
+        "artist": "Watchhouse"
+      },
+      {
+        "title": "Hope for Sale",
+        "artist": "Chiiild"
+      },
+      {
+        "title": "Sinner Get Ready",
+        "artist": "Lingua Ignota"
+      },
+      {
+        "title": "Draw Down the Moon",
+        "artist": "Foxing"
+      },
+      {
+        "title": "Mythopoetics",
+        "artist": "Half Waif"
+      },
+      {
+        "title": "Dark in Here",
+        "artist": "The Mountain Goats"
+      },
+      {
+        "title": "Year of Love",
+        "artist": "Beta Radio"
+      },
+      {
+        "title": "Afrique Victime",
+        "artist": "Mdou Moctar"
+      },
+      {
+        "title": "Perfect",
+        "artist": "Mannequin Pussy"
+      },
+      {
+        "title": "The Seed, the Vessel, the Roots and All",
+        "artist": "New Pagans"
+      },
+      {
+        "title": "I Won’t Care How You Remember Me",
+        "artist": "Tigers Jaw"
+      },
+      {
+        "title": "NIRATIAS",
+        "artist": "Chevelle"
+      }
+    ]
+  },
+  "2022": {
+    "Albums": [
+      {
+        "title": "Gris Klein",
+        "artist": "Birds in Row"
+      },
+      {
+        "title": "Ghosts on Tape",
+        "artist": "Blood Red Shoes"
+      },
+      {
+        "title": "Into the Blue",
+        "artist": "Broken Bells"
+      },
+      {
+        "title": "We’re Not Here to Be Loved",
+        "artist": "Fleshwater"
+      },
+      {
+        "title": "The Spur",
+        "artist": "Joan Shelley"
+      },
+      {
+        "title": "Close",
+        "artist": "Messa"
+      },
+      {
+        "title": "Laurel Hell",
+        "artist": "Mitski"
+      },
+      {
+        "title": "Dream Feeling",
+        "artist": "Moxy the Band"
+      },
+      {
+        "title": "Pool Kids",
+        "artist": "Pool Kids"
+      },
+      {
+        "title": "Ghost Electricity/Vampire Draw",
+        "artist": "Richard Edwards"
+      },
+      {
+        "title": "Squeeze",
+        "artist": "SASAMI"
+      }
+    ],
+    "Movies": [
+      {
+        "title": "Everything Everywhere All at Once"
+      }
+    ],
+    "Books": [
+      {
+        "title": "Mecca",
+        "artist": "Susan Straight"
+      }
+    ]
+  },
+  "2023": {
+    "Albums": [
+      {
+        "title": "Goodnight, God Bless, I Love U, Delete.",
+        "artist": "Crosses",
+        "art": 0
+      },
+      {
+        "title": "Unicorn",
+        "artist": "Gunship",
+        "art": 1
+      },
+      {
+        "title": "Rebuilding the Mountain",
+        "artist": "Royal Thunder",
+        "art": 2
+      },
+      {
+        "title": "Take Me Back to Eden",
+        "artist": "Sleep Token",
+        "art": 3
+      },
+      {
+        "title": "War of Being",
+        "artist": "TesseracT",
+        "art": 4
+      },
+      {
+        "title": "Stone",
+        "artist": "Baroness",
+        "art": 5
+      },
+      {
+        "title": "Girl with Fish",
+        "artist": "Feeble Little Horse",
+        "art": 6
+      },
+      {
+        "title": "Endless Pursuit",
+        "artist": "Temple of Angels",
+        "art": 7
+      },
+      {
+        "title": "Soft Hell",
+        "artist": "Closure in Moscow",
+        "art": 8
+      },
+      {
+        "title": "Femina Furens",
+        "artist": "Djunah",
+        "art": 9
+      }
+    ],
+    "Movies": [
+      {
+        "title": "The Three Musketeers: D’Artagnan"
+      },
+      {
+        "title": "Godzilla Minus One"
+      },
+      {
+        "title": "Oppenheimer"
+      },
+      {
+        "title": "Spider-Man: Across the Spider-Verse"
+      }
+    ],
+    "Books": [
+      {
+        "title": "Starling House",
+        "artist": "Alix E. Harrow"
+      },
+      {
+        "title": "Silver Nitrate",
+        "artist": "Silvia Moreno-Garcia"
+      },
+      {
+        "title": "All the Sinners Bleed",
+        "artist": "S.A. Cosby"
+      },
+      {
+        "title": "Between Two Moons",
+        "artist": "Aisha Abdel Gawad"
+      },
+      {
+        "title": "Translation State",
+        "artist": "Ann Leckie"
+      }
+    ]
+  }
+}
