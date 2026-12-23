@@ -66,13 +66,13 @@
  const available=years.filter(y=>db[y][type]?.length)
  const picks=(type==='Albums'?available.slice(0,1):available).flatMap(year=>db[year][type].map(item=>({...item,year})))
  if(!picks.length)return
- let index=0,timer,start,slide=el('article')
+ let index=type==='Games'?Math.floor(Math.random()*picks.length):0,timer,start,slide=el('article')
  const link=el('a','View archive →'),prev=el('button','←'),next=el('button','→'),toggle=el('button','Play')
  prev.setAttribute('aria-label','Previous favorite');next.setAttribute('aria-label','Next favorite')
  const stage=el('div')
  stage.style.cssText='position:relative;display:flow-root;overflow:hidden;clear:both'
  stage.append(slide)
- reel.append(link,el('small','Favorite '+type),stage)
+ reel.append(link,el('small',type==='Albums'?available[0]+' Year-End Favorites':'Favorite '+type),stage)
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  let request=0,finish
  async function show(delta){
