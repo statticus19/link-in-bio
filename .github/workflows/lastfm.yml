@@ -1,0 +1,75 @@
+name: Last.fm listening stats
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '8,23,38,53 * * * *'
+permissions:
+  contents: write
+concurrency: lastfm-stats
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Read public listening stats
+        env:
+          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys
+          from urllib.parse import urlencode
+          from urllib.request import Request, urlopen
+          
+          key = os.environ['LASTFM_API_KEY'].strip()
+          if not key:
+              print('Waiting for LASTFM_API_KEY')
+              sys.exit(0)
+          
+          def rows(method, group, item, **options):
+              query = urlencode(dict(method='user.'+method, user='statticus19',
+                                     api_key=key, format='json', limit=2, **options))
+              request = Request('https://ws.audioscrobbler.com/2.0/?'+query,
+                                headers={'User-Agent':'MatthewTrodglen-link-in-bio/1.0'})
+              with urlopen(request, timeout=18) as response:
+                  return json.load(response)[group][item]
+          
+          def track(row, field):
+              return row['name'] + ' — ' + row['artist'][field]
+          
+          try:
+              recent = rows('getrecenttracks','recenttracks','track')
+              artists = rows('gettopartists','topartists','artist',period='7day')
+              songs = rows('gettoptracks','toptracks','track',period='7day')
+              public = dict(recent=next((track(t,'#text') for t in recent if t.get('date')), None),
+                            artist=artists[0]['name'] if artists else None,
+                            song=track(songs[0],'name') if songs else None)
+              payload = json.dumps(public, ensure_ascii=False)
+              if key in payload or not public['recent']:
+                  raise ValueError()
+              with open('listening.json','w') as out:
+                  out.write(payload+'\n')
+          except Exception:
+              sys.exit('Last.fm data unavailable. Preserving previous results.')
+          PY
+      - uses: actions/checkout@v4
+        if: hashFiles('listening.json') != ''
+        with:
+          path: repo
+      - name: Update data branch only when the stats change
+        if: hashFiles('listening.json') != ''
+        run: |
+          cd repo
+          if git ls-remote --exit-code origin refs/heads/lastfm-data; then
+            git fetch --depth=1 origin refs/heads/lastfm-data
+            git switch -c lastfm-data FETCH_HEAD
+          else
+            git switch --orphan lastfm-data
+          fi
+          cp ../listening.json .
+          git add listening.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh Last.fm card'
+          git push origin HEAD:refs/heads/lastfm-data
