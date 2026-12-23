@@ -7,7 +7,7 @@ header,footer{justify-content:space-between;border-block:1px solid;padding:12px 
 footer{margin-top:28px}
 footer a:hover{text-decoration:underline}
 small,header,footer{font:bold clamp(10px,1.4vw,12px) monospace;letter-spacing:1px;text-transform:uppercase}
-header i{background:repeating-linear-gradient(110deg,#e65029 0 6px,transparent 6px 9px);width:36px;height:18px}
+header i{background:#fff5df url("blackbird.png") center/contain no-repeat;width:32px;height:32px;flex:none;border-radius:18%}
 button,nav a{display:inline-block;background:transparent;border:1px solid #8888;padding:11px 15px;border-radius:40px;font:600 14px Arial;cursor:pointer}
 nav a,header button:hover{background:var(--ink);color:var(--paper)}
 h1{font:normal clamp(42px,8vw,95px)/1 Georgia;letter-spacing:-.064em;margin:36px 0 26px}
@@ -47,8 +47,8 @@ main>*,main>[href$="socials.html"],main>[href$="payments.html"]{grid-column:span
 .vinyl,.payments>*,.blood{grid-column:1/-1;min-height:140px}
 .vinyl{min-height:200px}.sound svg:not(.mark){height:40px}
 main>a:after{right:10px;top:10px;font-size:18px}
-h1{font-size:11vw}header i{width:20px}}
-@media(max-width:389px){main{display:flex;flex-direction:column}header i{display:none}main>*{min-height:140px}}
+h1{font-size:11vw}header i{width:26px;height:26px}}
+@media(max-width:389px){main{display:flex;flex-direction:column}header b{gap:6px}header button{padding-inline:9px}main>*{min-height:140px}}
 .record{position:absolute;width:56%;aspect-ratio:1;right:-11%;top:18%;border:6px solid #151615;border-radius:100%;background:radial-gradient(circle,#191918 1.5%,#ffd687 1.6% 11%,#f16c41 11.2% 19%,#ffda92 19.3% 23%,transparent 23.2%),repeating-radial-gradient(#ffffff25 0 1px,transparent 1px 4px),conic-gradient(#111,#454745,#131414 25%,#090909,#454745,#121212 75%,#111)}
 .gaming>a:nth-child(2) h2{font-size:min(32px,14cqw)}
 main small{letter-spacing:.7px}
