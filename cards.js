@@ -4,14 +4,16 @@
 const cardsByPage = {
   "index": [
     "VinylPi",
-    "Last.fm",
+    "Music",
     "Letterboxd",
     "Goodreads",
     "Gaming",
     "Socials",
     "Payments",
+    "Favorites",
     "Donate blood in Central Kentucky"
   ],
+  "music": ["Apple Music","Last.fm","Songkick","VinylPi"],
   "gaming": [
     "Steam",
     "Retro Achievements",
@@ -25,8 +27,6 @@ const cardsByPage = {
     "Instagram",
     "LinkedIn",
     "GitHub",
-    "Apple Music",
-    "Songkick",
     "AllTrails",
     "Discord"
   ],
