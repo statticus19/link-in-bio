@@ -1,4 +1,76 @@
 {
+  "1988": {
+    "Games": [
+      {
+        "title": "Super Mario Bros. 3"
+      }
+    ]
+  },
+  "1994": {
+    "Games": [
+      {
+        "title": "One Must Fall: 2097"
+      },
+      {
+        "title": "Sonic the Hedgehog 3"
+      }
+    ]
+  },
+  "1995": {
+    "Games": [
+      {
+        "title": "Vectorman"
+      }
+    ]
+  },
+  "2001": {
+    "Games": [
+      {
+        "title": "Final Fantasy X"
+      },
+      {
+        "title": "Jak and Daxter: The Precursor Legacy"
+      }
+    ]
+  },
+  "2006": {
+    "Games": [
+      {
+        "title": "Mother 3"
+      },
+      {
+        "title": "Ōkami"
+      }
+    ]
+  },
+  "2011": {
+    "Games": [
+      {
+        "title": "Alice: Madness Returns"
+      }
+    ]
+  },
+  "2012": {
+    "Games": [
+      {
+        "title": "Dishonored"
+      }
+    ]
+  },
+  "2016": {
+    "Games": [
+      {
+        "title": "Final Fantasy XV"
+      }
+    ]
+  },
+  "2017": {
+    "Games": [
+      {
+        "title": "NieR: Automata"
+      }
+    ]
+  },
   "2018": {
     "Albums": [
       {
@@ -67,6 +139,11 @@
       {
         "title": "The Good Place"
       }
+    ],
+    "Games": [
+      {
+        "title": "Celeste"
+      }
     ]
   },
   "2019": {
@@ -120,6 +197,14 @@
         "title": "Surviving",
         "artist": "Jimmy Eat World",
         "rank": 10
+      }
+    ],
+    "Games": [
+      {
+        "title": "Control"
+      },
+      {
+        "title": "Persona 5 Royal"
       }
     ]
   },
@@ -222,6 +307,11 @@
       {
         "title": "Harkin",
         "artist": "Harkin"
+      }
+    ],
+    "Games": [
+      {
+        "title": "Hades"
       }
     ]
   },
@@ -408,6 +498,11 @@
         "title": "Mecca",
         "artist": "Susan Straight"
       }
+    ],
+    "Games": [
+      {
+        "title": "Vampire Survivors"
+      }
     ]
   },
   "2023": {
@@ -497,6 +592,24 @@
       {
         "title": "Translation State",
         "artist": "Ann Leckie"
+      }
+    ],
+    "Games": [
+      {
+        "title": "Baldur’s Gate 3"
+      },
+      {
+        "title": "The Legend of Zelda: Tears of the Kingdom"
+      }
+    ]
+  },
+  "2025": {
+    "Games": [
+      {
+        "title": "Clair Obscur: Expedition 33"
+      },
+      {
+        "title": "Hades II"
       }
     ]
   }
