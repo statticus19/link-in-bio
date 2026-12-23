@@ -68,11 +68,26 @@
  let index=0,timer,start
  const link=el('a','View archive →'),slide=el('article'),prev=el('button','←'),next=el('button','→'),toggle=el('button','Play')
  prev.setAttribute('aria-label','Previous favorite');next.setAttribute('aria-label','Next favorite')
- reel.append(link,el('small','Favorite '+type),slide)
+ const stage=el('div')
+ stage.style.cssText='position:relative;display:flow-root'
+ stage.append(slide)
+ reel.append(link,el('small','Favorite '+type),stage)
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ let outgoing
  function show(delta){
    index=(index+delta+picks.length)%picks.length
    const item=picks[index],copy=el('div')
    link.href='favorites.html?year='+item.year+'&category='+type
+   outgoing?.remove()
+   if(delta && !reduced.matches && slide.animate){
+     const old=slide.cloneNode(true)
+     outgoing=old
+     old.setAttribute('aria-hidden','true')
+     old.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:1'
+     stage.append(old)
+     const fade=old.animate([{opacity:1},{opacity:0}],{duration:520,easing:'ease-in-out',fill:'forwards'})
+     fade.onfinish=()=>old.remove()
+   }
    slide.replaceChildren();art(slide,item,type==='Games'?'games':item.year)
    copy.append(el('small',item.year+' · '+(index+1)+' / '+picks.length),el('h2',item.title),item.artist||'')
    slide.append(copy)
@@ -83,13 +98,13 @@
    toggle.textContent=on?'Pause':'Play'
    slide.setAttribute('aria-live',on?'off':'polite')
  }
- function step(d){play(false);show(d)}
+ function step(d){if(timer)play(true);show(d)}
  if(picks.length>1){
    reel.append(prev,next,toggle)
    prev.onclick=()=>step(-1);next.onclick=()=>step(1);toggle.onclick=()=>play(!timer)
    slide.ontouchstart=e=>start=e.touches[0].clientX
    slide.ontouchend=e=>{const dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>45)step(dx<0?1:-1)}
-   play(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+   play(true)
  }
  show(0);reel.hidden=false
  }catch(error){if(archive)archive.textContent='Couldn’t load favorites. Please refresh to try again.';console.error(error)}
