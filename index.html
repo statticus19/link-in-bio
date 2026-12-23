@@ -2,7 +2,7 @@
 <html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
 <title>R. Matthew Trodglen • Links & projects</title>
 <meta name=description content="My record collection, film diary, projects and places to find me.">
-<link rel="stylesheet" href="cards.css?v=mono1"><header><b><i></i> MatthewTrodglen.com</b><button id=theme>Dark mode</button></header>
+<link rel="stylesheet" href="cards.css?v=profile2"><header><b><i></i> MatthewTrodglen.com</b><button id=theme>Dark mode</button></header>
 <h1>R. Matthew <span>Trodglen</span></h1>
 
 
@@ -40,5 +40,5 @@ function setDark(d){document.body.classList.toggle('dark',d);button.textContent=
 setDark(localStorage.getItem('theme') === 'dark' || (localStorage.getItem('theme') === null && matchMedia('(prefers-color-scheme: dark)').matches));
 button.onclick=()=>{const dark=!document.body.classList.contains('dark');setDark(dark);localStorage.setItem('theme',dark?'dark':'light')};
 if(location.protocol.startsWith('http')) fetch('https://api.github.com/repos/statticus19/VinylPi',{referrerPolicy:'no-referrer'})
-.then(r=>r.json()).then(repo=>{if(repo.pushed_at)document.querySelector("main small").textContent="Project · Updated "+new Date(repo.pushed_at).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}).catch(()=>{});
-</script></html>
+.then(r=>r.json()).then(repo=>{if(repo.pushed_at)document.querySelector(".vinyl small").textContent="Project · Updated "+new Date(repo.pushed_at).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}).catch(()=>{});
+</script><script src="cards.js"></script></html>
