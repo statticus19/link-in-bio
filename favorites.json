@@ -509,53 +509,43 @@
     "Albums": [
       {
         "title": "Goodnight, God Bless, I Love U, Delete.",
-        "artist": "Crosses",
-        "art": 0
+        "artist": "Crosses"
       },
       {
         "title": "Unicorn",
-        "artist": "Gunship",
-        "art": 1
+        "artist": "Gunship"
       },
       {
         "title": "Rebuilding the Mountain",
-        "artist": "Royal Thunder",
-        "art": 2
+        "artist": "Royal Thunder"
       },
       {
         "title": "Take Me Back to Eden",
-        "artist": "Sleep Token",
-        "art": 3
+        "artist": "Sleep Token"
       },
       {
         "title": "War of Being",
-        "artist": "TesseracT",
-        "art": 4
+        "artist": "TesseracT"
       },
       {
         "title": "Stone",
-        "artist": "Baroness",
-        "art": 5
+        "artist": "Baroness"
       },
       {
         "title": "Girl with Fish",
-        "artist": "Feeble Little Horse",
-        "art": 6
+        "artist": "Feeble Little Horse"
       },
       {
         "title": "Endless Pursuit",
-        "artist": "Temple of Angels",
-        "art": 7
+        "artist": "Temple of Angels"
       },
       {
         "title": "Soft Hell",
-        "artist": "Closure in Moscow",
-        "art": 8
+        "artist": "Closure in Moscow"
       },
       {
         "title": "Femina Furens",
-        "artist": "Djunah",
-        "art": 9
+        "artist": "Djunah"
       }
     ],
     "Movies": [
