@@ -1133,6 +1133,24 @@
         "title": "Dune: Part Two",
         "artGroup": "movies2"
       }
+    ],
+    "Albums": [
+      {
+        "title": "She Reaches Out to She Reaches Out to She",
+        "artist": "Chelsea Wolfe"
+      },
+      {
+        "title": "Restorations",
+        "artist": "Restorations"
+      },
+      {
+        "title": "You Won’t Go Before You’re Supposed To",
+        "artist": "Knocked Loose"
+      },
+      {
+        "title": "Sleep Now, In Reverse",
+        "artist": "Iress"
+      }
     ]
   },
   "2025": {
@@ -1160,6 +1178,56 @@
         "title": "The Napa Boys",
         "artGroup": "movies2"
       }
+    ],
+    "Albums": [
+      {
+        "title": "MY GOD HAS GOT A GUN",
+        "artist": "VUKOVI"
+      },
+      {
+        "title": "SABLE, fABLE",
+        "artist": "Bon Iver"
+      },
+      {
+        "title": "Thirst",
+        "artist": "Slow Crush"
+      },
+      {
+        "title": "My Apologies to the Chef",
+        "artist": "Winona Fighter"
+      },
+      {
+        "title": "Tsunami Sea",
+        "artist": "Spiritbox"
+      },
+      {
+        "title": "The Spin",
+        "artist": "Messa"
+      },
+      {
+        "title": "I Don’t Want to See You in Heaven",
+        "artist": "The Callous Daoboys"
+      },
+      {
+        "title": "Something to Consume",
+        "artist": "Die Spitz"
+      },
+      {
+        "title": "purity ring",
+        "artist": "Purity Ring"
+      },
+      {
+        "title": "2000: In Search of the Endless Sky",
+        "artist": "Fleshwater"
+      },
+      {
+        "title": "Easier Said Than Done",
+        "artist": "Pool Kids"
+      },
+      {
+        "title": "Horizons / West",
+        "artist": "Thrice"
+      }
     ]
   },
   "2026": {
@@ -1174,6 +1242,32 @@
       {
         "title": "Godzilla Minus Zero",
         "artGroup": "movies2"
+      }
+    ],
+    "Albums": [
+      {
+        "title": "Love Is Not Enough",
+        "artist": "Converge"
+      },
+      {
+        "title": "Still There’s a Glow",
+        "artist": "Sweet Pill"
+      },
+      {
+        "title": "Everything’s Falling",
+        "artist": "The Warning"
+      },
+      {
+        "title": "The Dark",
+        "artist": "Chelsea Wolfe"
+      },
+      {
+        "title": "These Killing Times",
+        "artist": "Emma Ruth Rundle"
+      },
+      {
+        "title": "House of Mirrors",
+        "artist": "All Them Witches"
       }
     ]
   }
