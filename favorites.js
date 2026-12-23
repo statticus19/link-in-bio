@@ -26,20 +26,22 @@
    const controls=el('div'), year=el('select'), category=el('select')
    year.setAttribute('aria-label','Year posted')
    category.setAttribute('aria-label','Category')
+   year.add(new Option('All Time','all'))
+   const selectedYears=()=>year.value==='all'?years:[year.value]
    years.forEach(y=>year.add(new Option(y,y)))
    const query=new URLSearchParams(location.search)
    if(years.includes(query.get('year')))year.value=query.get('year')
    controls.append(year,category)
    function render(){
      archive.replaceChildren(controls)
-     for(const [key,items] of Object.entries(db[year.value])){
+     for(const y of selectedYears())for(const [key,items] of Object.entries(db[y])){
        const type=key==='More'?'Albums':key
        if(category.value!=='All'&&category.value!==type)continue
        const section=el('section'),list=el('ul')
-       section.append(el('h2',(key==='More'?'More albums I liked':key)+' · '+year.value),list)
+       section.append(el('h2',(key==='More'?'More albums I liked':key)+' · '+y),list)
        for(const item of items){
          const row=el('li'),copy=el('div')
-         art(row,item,type==='Games'?'games':year.value)
+         art(row,item,type==='Games'?'games':y)
          copy.append(el('strong',item.title),item.artist||'')
          row.append(copy);list.append(row)
        }
@@ -48,7 +50,7 @@
    }
    function refresh(preferred){
      category.replaceChildren(new Option('All categories','All'))
-     const keys=Object.keys(db[year.value]).filter(k=>k!=='More')
+     const keys=[...new Set(selectedYears().flatMap(y=>Object.keys(db[y])).map(k=>k==='More'?'Albums':k))].sort()
      keys.forEach(k=>category.add(new Option(k,k)))
      if(keys.includes(preferred))category.value=preferred
      render()
