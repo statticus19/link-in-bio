@@ -1,0 +1,56 @@
+name: Weekly site backup and link check
+on:
+  schedule:
+    - cron: '37 13 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  maintenance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: git archive -o site.zip HEAD
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-${{ github.run_id }}
+          path: site.zip
+          retention-days: 84
+      - name: Check links
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.request import urlopen
+          from urllib.error import HTTPError
+          from urllib.parse import urlsplit
+          links = set()
+          class Links(HTMLParser):
+              def handle_starttag(self,tag,attrs):
+                  if tag in ('a','link','script'):
+                      links.add(dict(attrs).get('href') or dict(attrs).get('src') or '')
+          for f in Path('.').glob('*.html'):
+              Links().feed(f.read_text())
+          failed = False
+          for url in sorted(links):
+              u = urlsplit(url)
+              if u.scheme in ('mailto','data') or not url: continue
+              if not u.scheme:
+                  if not Path(u.path.removeprefix('/link-in-bio/')).is_file():
+                      print('::error::Missing file',u.path)
+                      failed = True
+                  continue
+              if u.hostname in ('www.paypal.me','enroll.zellepay.com'): continue
+              try:
+                  with urlopen(url,timeout=12) as response: pass
+              except HTTPError as e:
+                  broken = e.code in (404,410)
+                  failed |= broken
+                  print('::error::' if broken else '::warning::',u.hostname,u.path,e.code)
+              except OSError:
+                  print('::warning::Could not verify',u.hostname)
+          raise SystemExit(int(failed))
+          PY
