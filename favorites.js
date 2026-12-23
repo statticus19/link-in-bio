@@ -41,7 +41,7 @@
        section.append(el('h2',(key==='More'?'More albums I liked':key)+' · '+y),list)
        for(const item of items){
          const row=el('li'),copy=el('div')
-         art(row,item,type==='Games'?'games':y)
+         art(row,item,item.artGroup || (type==='Games'?'games':y))
          copy.append(el('strong',item.title),item.artist||'')
          row.append(copy);list.append(row)
        }
