@@ -1,8 +1,141 @@
 {
+  "1844": {
+    "Books": [
+      {
+        "title": "The Count of Monte Cristo",
+        "artGroup": "books1",
+        "artist": "Alexandre Dumas"
+      }
+    ]
+  },
+  "1965": {
+    "Books": [
+      {
+        "title": "Dune",
+        "artGroup": "books2",
+        "artist": "Frank Herbert"
+      }
+    ]
+  },
+  "1969": {
+    "Books": [
+      {
+        "title": "Dune Messiah",
+        "artGroup": "books2",
+        "artist": "Frank Herbert"
+      },
+      {
+        "title": "The Left Hand of Darkness",
+        "artGroup": "books3",
+        "artist": "Ursula K. Le Guin"
+      }
+    ]
+  },
+  "1971": {
+    "Books": [
+      {
+        "title": "The Lathe of Heaven",
+        "artGroup": "books1",
+        "artist": "Ursula K. Le Guin"
+      }
+    ]
+  },
+  "1972": {
+    "Books": [
+      {
+        "title": "The Word for World Is Forest",
+        "artGroup": "books4",
+        "artist": "Ursula K. Le Guin"
+      }
+    ]
+  },
+  "1974": {
+    "Movies": [
+      {
+        "title": "The Taking of Pelham One Two Three",
+        "artGroup": "movies1"
+      }
+    ]
+  },
+  "1977": {
+    "Books": [
+      {
+        "title": "Song of Solomon",
+        "artGroup": "books2",
+        "artist": "Toni Morrison"
+      }
+    ]
+  },
+  "1979": {
+    "Books": [
+      {
+        "title": "Kindred",
+        "artGroup": "books1",
+        "artist": "Octavia E. Butler"
+      }
+    ]
+  },
+  "1982": {
+    "Books": [
+      {
+        "title": "The Gunslinger",
+        "artGroup": "books3",
+        "artist": "Stephen King"
+      }
+    ]
+  },
+  "1984": {
+    "Movies": [
+      {
+        "title": "Stop Making Sense",
+        "artGroup": "movies2"
+      }
+    ]
+  },
+  "1985": {
+    "Movies": [
+      {
+        "title": "Tampopo",
+        "artGroup": "movies1"
+      }
+    ]
+  },
   "1988": {
     "Games": [
       {
         "title": "Super Mario Bros. 3"
+      }
+    ]
+  },
+  "1989": {
+    "Books": [
+      {
+        "title": "Hyperion",
+        "artGroup": "books2",
+        "artist": "Dan Simmons"
+      }
+    ],
+    "Movies": [
+      {
+        "title": "Do the Right Thing",
+        "artGroup": "movies2"
+      }
+    ]
+  },
+  "1990": {
+    "Books": [
+      {
+        "title": "The Fall of Hyperion",
+        "artGroup": "books3",
+        "artist": "Dan Simmons"
+      }
+    ]
+  },
+  "1991": {
+    "Movies": [
+      {
+        "title": "Point Break",
+        "artGroup": "movies1"
       }
     ]
   },
@@ -23,6 +156,14 @@
       }
     ]
   },
+  "1996": {
+    "Movies": [
+      {
+        "title": "Bound",
+        "artGroup": "movies1"
+      }
+    ]
+  },
   "2001": {
     "Games": [
       {
@@ -30,6 +171,15 @@
       },
       {
         "title": "Jak and Daxter: The Precursor Legacy"
+      }
+    ]
+  },
+  "2004": {
+    "Books": [
+      {
+        "title": "The Dark Tower",
+        "artGroup": "books1",
+        "artist": "Stephen King"
       }
     ]
   },
@@ -41,12 +191,45 @@
       {
         "title": "Ōkami"
       }
+    ],
+    "Movies": [
+      {
+        "title": "The Departed",
+        "artGroup": "movies1"
+      }
+    ]
+  },
+  "2008": {
+    "Books": [
+      {
+        "title": "Daredevil by Frank Miller & Klaus Janson, Vol. 1",
+        "artGroup": "books3",
+        "artist": "Frank Miller & Klaus Janson"
+      }
     ]
   },
   "2011": {
     "Games": [
       {
         "title": "Alice: Madness Returns"
+      }
+    ],
+    "Books": [
+      {
+        "title": "Daytripper",
+        "artGroup": "books1",
+        "artist": "Fábio Moon & Gabriel Bá"
+      },
+      {
+        "title": "Habibi",
+        "artGroup": "books1",
+        "artist": "Craig Thompson"
+      }
+    ],
+    "Movies": [
+      {
+        "title": "The Cabin in the Woods",
+        "artGroup": "movies1"
       }
     ]
   },
@@ -57,10 +240,65 @@
       }
     ]
   },
+  "2013": {
+    "Books": [
+      {
+        "title": "Senlin Ascends",
+        "artGroup": "books2",
+        "artist": "Josiah Bancroft"
+      }
+    ]
+  },
+  "2014": {
+    "Books": [
+      {
+        "title": "Supergirl, Vol. 5: Red Daughter of Krypton",
+        "artGroup": "books1",
+        "artist": "Tony Bedard"
+      },
+      {
+        "title": "The Sixth Extinction: An Unnatural History",
+        "artGroup": "books4",
+        "artist": "Elizabeth Kolbert"
+      }
+    ],
+    "Movies": [
+      {
+        "title": "Boyhood",
+        "artGroup": "movies1"
+      }
+    ]
+  },
+  "2015": {
+    "Books": [
+      {
+        "title": "The Fifth Season",
+        "artGroup": "books1",
+        "artist": "N.K. Jemisin"
+      },
+      {
+        "title": "Arm of the Sphinx",
+        "artGroup": "books2",
+        "artist": "Josiah Bancroft"
+      }
+    ]
+  },
   "2016": {
     "Games": [
       {
         "title": "Final Fantasy XV"
+      }
+    ],
+    "Books": [
+      {
+        "title": "The Obelisk Gate",
+        "artGroup": "books1",
+        "artist": "N.K. Jemisin"
+      },
+      {
+        "title": "The Found and the Lost: The Collected Novellas of Ursula K. Le Guin",
+        "artGroup": "books3",
+        "artist": "Ursula K. Le Guin"
       }
     ]
   },
@@ -68,6 +306,18 @@
     "Games": [
       {
         "title": "NieR: Automata"
+      }
+    ],
+    "Books": [
+      {
+        "title": "Jade City",
+        "artGroup": "books3",
+        "artist": "Fonda Lee"
+      },
+      {
+        "title": "Little Fires Everywhere",
+        "artGroup": "books4",
+        "artist": "Celeste Ng"
       }
     ]
   },
@@ -117,6 +367,14 @@
     "Movies": [
       {
         "title": "American Animals"
+      },
+      {
+        "title": "The Favourite",
+        "artGroup": "movies1"
+      },
+      {
+        "title": "Spider-Man: Into the Spider-Verse",
+        "artGroup": "movies1"
       }
     ],
     "Podcasts": [
@@ -133,6 +391,33 @@
     "Games": [
       {
         "title": "Celeste"
+      }
+    ],
+    "Books": [
+      {
+        "title": "The Poppy War",
+        "artGroup": "books2",
+        "artist": "R.F. Kuang"
+      },
+      {
+        "title": "Foe",
+        "artGroup": "books2",
+        "artist": "Iain Reid"
+      },
+      {
+        "title": "Southernmost",
+        "artGroup": "books4",
+        "artist": "Silas House"
+      },
+      {
+        "title": "Say Nothing: A True Story of Murder and Memory in Northern Ireland",
+        "artGroup": "books4",
+        "artist": "Patrick Radden Keefe"
+      },
+      {
+        "title": "The 7½ Deaths of Evelyn Hardcastle",
+        "artGroup": "books4",
+        "artist": "Stuart Turton"
       }
     ]
   },
@@ -185,6 +470,65 @@
       },
       {
         "title": "Persona 5 Royal"
+      }
+    ],
+    "Books": [
+      {
+        "title": "Civilizations",
+        "artGroup": "books1",
+        "artist": "Laurent Binet"
+      },
+      {
+        "title": "The Ten Thousand Doors of January",
+        "artGroup": "books1",
+        "artist": "Alix E. Harrow"
+      },
+      {
+        "title": "Gods of Jade and Shadow",
+        "artGroup": "books1",
+        "artist": "Silvia Moreno-Garcia"
+      },
+      {
+        "title": "Daredevil: Know Fear",
+        "artGroup": "books1",
+        "artist": "Chip Zdarsky"
+      },
+      {
+        "title": "The Raven Tower",
+        "artGroup": "books2",
+        "artist": "Ann Leckie"
+      },
+      {
+        "title": "Daredevil, Vol. 2: No Devils, Only God",
+        "artGroup": "books2",
+        "artist": "Chip Zdarsky"
+      },
+      {
+        "title": "The Hod King",
+        "artGroup": "books3",
+        "artist": "Josiah Bancroft"
+      }
+    ],
+    "Movies": [
+      {
+        "title": "Parasite",
+        "artGroup": "movies1"
+      },
+      {
+        "title": "Booksmart",
+        "artGroup": "movies1"
+      },
+      {
+        "title": "Sound of Metal",
+        "artGroup": "movies1"
+      },
+      {
+        "title": "1917",
+        "artGroup": "movies2"
+      },
+      {
+        "title": "Jojo Rabbit",
+        "artGroup": "movies2"
       }
     ]
   },
@@ -292,6 +636,44 @@
     "Games": [
       {
         "title": "Hades"
+      }
+    ],
+    "Books": [
+      {
+        "title": "Daredevil, Vol. 3: Through Hell",
+        "artGroup": "books2",
+        "artist": "Chip Zdarsky"
+      },
+      {
+        "title": "Why Fish Don’t Exist: A Story of Loss, Love, and the Hidden Order of Life",
+        "artGroup": "books2",
+        "artist": "Lulu Miller"
+      },
+      {
+        "title": "Dungeon Crawler Carl",
+        "artGroup": "books3",
+        "artist": "Matt Dinniman"
+      },
+      {
+        "title": "The Vanished Birds",
+        "artGroup": "books3",
+        "artist": "Simon Jimenez"
+      },
+      {
+        "title": "The City We Became",
+        "artGroup": "books4",
+        "artist": "N.K. Jemisin"
+      },
+      {
+        "title": "The Burning God",
+        "artGroup": "books4",
+        "artist": "R.F. Kuang"
+      }
+    ],
+    "Movies": [
+      {
+        "title": "David Byrne’s American Utopia",
+        "artGroup": "movies1"
       }
     ]
   },
@@ -419,6 +801,90 @@
         "title": "NIRATIAS",
         "artist": "Chevelle"
       }
+    ],
+    "Books": [
+      {
+        "title": "Once There Were Wolves",
+        "artGroup": "books1",
+        "artist": "Charlotte McConaghy"
+      },
+      {
+        "title": "The Gate of the Feral Gods",
+        "artGroup": "books1",
+        "artist": "Matt Dinniman"
+      },
+      {
+        "title": "Crying in H Mart",
+        "artGroup": "books1",
+        "artist": "Michelle Zauner"
+      },
+      {
+        "title": "Far Sector",
+        "artGroup": "books1",
+        "artist": "N.K. Jemisin"
+      },
+      {
+        "title": "The Fall of Babel",
+        "artGroup": "books2",
+        "artist": "Josiah Bancroft"
+      },
+      {
+        "title": "Carl’s Doomsday Scenario",
+        "artGroup": "books2",
+        "artist": "Matt Dinniman"
+      },
+      {
+        "title": "Bubble",
+        "artGroup": "books2",
+        "artist": "Jordan Morris"
+      },
+      {
+        "title": "Velvet Was the Night",
+        "artGroup": "books2",
+        "artist": "Silvia Moreno-Garcia"
+      },
+      {
+        "title": "Radiant Black, Vol. 1: (Not So) Secret Origin",
+        "artGroup": "books3",
+        "artist": "Kyle Higgins"
+      },
+      {
+        "title": "Jade Legacy",
+        "artGroup": "books3",
+        "artist": "Fonda Lee"
+      },
+      {
+        "title": "A Desolation Called Peace",
+        "artGroup": "books3",
+        "artist": "Arkady Martine"
+      },
+      {
+        "title": "The Dungeon Anarchist’s Cookbook",
+        "artGroup": "books3",
+        "artist": "Matt Dinniman"
+      }
+    ],
+    "Movies": [
+      {
+        "title": "Drive My Car",
+        "artGroup": "movies1"
+      },
+      {
+        "title": "Dune",
+        "artGroup": "movies1"
+      },
+      {
+        "title": "The Alpinist",
+        "artGroup": "movies1"
+      },
+      {
+        "title": "Pig",
+        "artGroup": "movies1"
+      },
+      {
+        "title": "Judas and the Black Messiah",
+        "artGroup": "movies1"
+      }
     ]
   },
   "2022": {
@@ -471,12 +937,56 @@
     "Movies": [
       {
         "title": "Everything Everywhere All at Once"
+      },
+      {
+        "title": "Aftersun",
+        "artGroup": "movies1"
       }
     ],
     "Books": [
       {
         "title": "Mecca",
         "artist": "Susan Straight"
+      },
+      {
+        "title": "All My Rage",
+        "artGroup": "books1",
+        "artist": "Sabaa Tahir"
+      },
+      {
+        "title": "Tomorrow, and Tomorrow, and Tomorrow",
+        "artGroup": "books2",
+        "artist": "Gabrielle Zevin"
+      },
+      {
+        "title": "Stay True",
+        "artGroup": "books2",
+        "artist": "Hua Hsu"
+      },
+      {
+        "title": "Rogues: True Stories of Grifters, Killers, Rebels and Crooks",
+        "artGroup": "books3",
+        "artist": "Patrick Radden Keefe"
+      },
+      {
+        "title": "Supergirl: Woman of Tomorrow",
+        "artGroup": "books3",
+        "artist": "Tom King"
+      },
+      {
+        "title": "The Butcher’s Masquerade",
+        "artGroup": "books3",
+        "artist": "Matt Dinniman"
+      },
+      {
+        "title": "Babel",
+        "artGroup": "books3",
+        "artist": "R.F. Kuang"
+      },
+      {
+        "title": "The Me You Love in the Dark",
+        "artGroup": "books4",
+        "artist": "Skottie Young"
       }
     ],
     "Games": [
@@ -540,6 +1050,14 @@
       },
       {
         "title": "Spider-Man: Across the Spider-Verse"
+      },
+      {
+        "title": "John Wick: Chapter 4",
+        "artGroup": "movies1"
+      },
+      {
+        "title": "Past Lives",
+        "artGroup": "movies2"
       }
     ],
     "Books": [
@@ -562,6 +1080,26 @@
       {
         "title": "Translation State",
         "artist": "Ann Leckie"
+      },
+      {
+        "title": "Chain-Gang All-Stars",
+        "artGroup": "books1",
+        "artist": "Nana Kwame Adjei-Brenyah"
+      },
+      {
+        "title": "Yumi and the Nightmare Painter",
+        "artGroup": "books2",
+        "artist": "Brandon Sanderson"
+      },
+      {
+        "title": "The Eye of the Bedlam Bride",
+        "artGroup": "books3",
+        "artist": "Matt Dinniman"
+      },
+      {
+        "title": "Maeve Fly",
+        "artGroup": "books4",
+        "artist": "C.J. Leede"
       }
     ],
     "Games": [
@@ -573,6 +1111,30 @@
       }
     ]
   },
+  "2024": {
+    "Books": [
+      {
+        "title": "This Inevitable Ruin",
+        "artGroup": "books3",
+        "artist": "Matt Dinniman"
+      },
+      {
+        "title": "Youth Group",
+        "artGroup": "books3",
+        "artist": "Jordan Morris"
+      }
+    ],
+    "Movies": [
+      {
+        "title": "Fear of Flying",
+        "artGroup": "movies2"
+      },
+      {
+        "title": "Dune: Part Two",
+        "artGroup": "movies2"
+      }
+    ]
+  },
   "2025": {
     "Games": [
       {
@@ -580,6 +1142,38 @@
       },
       {
         "title": "Hades II"
+      }
+    ],
+    "Books": [
+      {
+        "title": "Katabasis",
+        "artGroup": "books2",
+        "artist": "R.F. Kuang"
+      }
+    ],
+    "Movies": [
+      {
+        "title": "No Other Choice",
+        "artGroup": "movies2"
+      },
+      {
+        "title": "The Napa Boys",
+        "artGroup": "movies2"
+      }
+    ]
+  },
+  "2026": {
+    "Books": [
+      {
+        "title": "The Last Contract of Isako",
+        "artGroup": "books1",
+        "artist": "Fonda Lee"
+      }
+    ],
+    "Movies": [
+      {
+        "title": "Godzilla Minus Zero",
+        "artGroup": "movies2"
       }
     ]
   }
