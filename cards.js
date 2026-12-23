@@ -13,7 +13,7 @@ const cardsByPage = {
     "Favorites",
     "Donate blood in Central Kentucky"
   ],
-  "music": ["Apple Music","Last.fm","Songkick","VinylPi","Music League"],
+  "music": ["Last.fm","Apple Music","Songkick","VinylPi","Music League"],
   "gaming": [
     "Steam",
     "Retro Achievements",
