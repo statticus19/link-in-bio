@@ -18,7 +18,7 @@
 <meta name="twitter:image:alt" content="Geometric red-winged blackbird on cream">
 
 <meta name=description content="Places to find me.">
-<link rel="stylesheet" href="cards.css?v=favorites1"><header><b><i></i> MatthewTrodglen.com</b><button id=theme>Dark mode</button></header>
+<link rel="stylesheet" href="cards.css?v=favorites1"><style>@media(min-width:761px){main.index{grid-template-columns:repeat(12,minmax(0,1fr))}main.index>a:not(.blood){grid-column:span 4}main.index>a.vinyl{grid-column:span 8}main.index>a:nth-child(n+6):not(.blood){grid-column:span 3}}@media(max-width:760px){main.index>[href="favorites.html"]{grid-column:span 1}}</style><header><b><i></i> MatthewTrodglen.com</b><button id=theme>Dark mode</button></header>
 <h1>R. Matthew <span>Trodglen</span></h1>
 
 
@@ -41,7 +41,7 @@
 <a  href="payments.html"  style="--bg:#204e61;color:#fff5df"><small>Support</small>
 <svg class="mark" aria-hidden="true" viewBox="0 0 24 24"><path style="fill:none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" d="M20 8H5a2 2 0 0 1 0-4h13v4M3 6v12q0 2 2 2h15V8m0 4h-6v4h6"/></svg>
 <div><h2>Payments</h2>PayPal and Zelle</div></a>
-<a href="favorites.html" style="--bg:#c7daa0;color:#181a17"><small>Year by year</small><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l3.3 7 7.7 1-5.6 5.5 1.4 7.6-6.8-3.7-6.8 3.7 1.4-7.6L1 9l7.7-1Z"/></svg><div><h2>Favorites</h2>Browse my year-end picks</div></a>
+<a href="favorites.html" style="--bg:#c7daa0;color:#181a17"><small>Year by year</small><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l3.3 7 7.7 1-5.6 5.5 1.4 7.6-6.8-3.7-6.8 3.7 1.4-7.6L1 9l7.7-1Z"/></svg><div><h2>Favorites</h2>Browse my year-end picks</div></a><a href="projects.html" style="--bg:#f5b99a;color:#181a17"><small>Building</small><svg class="mark" aria-hidden="true" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round"><path d="M2 6H9L11 9H22V20H2ZM9 12L6 15L9 18M15 12L18 15L15 18"/></svg><div><h2>Projects</h2>Things I’ve built</div></a>
 <a class=blood href="https://my.kybloodcenter.org/donor/schedules/geo"  style="--bg:#812e28;color:#fff5df"><small>Kentucky Blood Center</small>
 <svg class="mark" aria-hidden="true" viewBox="0 0 24 24"><path style="fill:none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" d="M12 2Q5 11 5 15a7 7 0 0 0 14 0Q19 11 12 2zM9 15q0 2 2 3"/></svg>
 <div><h2>Donate blood in Central Kentucky</h2>Find a nearby blood drive</div></a>
@@ -56,4 +56,4 @@ setDark(localStorage.getItem('theme') === 'dark' || (localStorage.getItem('theme
 button.onclick=()=>{const dark=!document.body.classList.contains('dark');setDark(dark);localStorage.setItem('theme',dark?'dark':'light')};
 if(location.protocol.startsWith('http')) fetch('https://api.github.com/repos/statticus19/VinylPi',{referrerPolicy:'no-referrer'})
 .then(r=>r.json()).then(repo=>{if(repo.pushed_at)document.querySelector(".vinyl small").textContent="Project · Updated "+new Date(repo.pushed_at).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}).catch(()=>{});
-</script><script src="cards.js?v=favorites1"></script></html>
+</script><script src="cards.js?v=projects1"></script></html>
