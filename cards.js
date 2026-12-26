@@ -11,9 +11,10 @@ const cardsByPage = {
     "Socials",
     "Payments",
     "Favorites",
+    "Projects",
     "Donate blood in Central Kentucky"
   ],
-  "music": ["Last.fm","Apple Music","Songkick","VinylPi","Music League"],
+  "music": ["Last.fm","Apple Music","Concert Archives","VinylPi","Music League"],
   "gaming": [
     "Steam",
     "Retro Achievements",
