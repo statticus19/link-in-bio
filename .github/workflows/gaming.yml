@@ -1,0 +1,89 @@
+name: Gaming stats
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17,47 * * * *'
+permissions:
+  contents: write
+concurrency: gaming-stats
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Load previous stats
+        run: |
+          if git ls-remote --heads origin gaming-data | grep -q refs/heads/gaming-data; then
+            git fetch origin refs/heads/gaming-data
+            git switch --detach FETCH_HEAD
+          else
+            git switch --orphan gaming-data
+          fi
+      - name: Fetch public display lines
+        env:
+          STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
+          RA_API_KEY: ${{ secrets.RA_API_KEY }}
+        shell: python
+        run: |
+          import json, os, urllib.request, urllib.parse
+          from pathlib import Path
+
+          def get(url, **params):
+              req = urllib.request.Request(url + '?' + urllib.parse.urlencode(params),
+                  headers={'User-Agent':'statticus19/link-in-bio/1.0'})
+              with urllib.request.urlopen(req, timeout=20) as response:
+                  return json.load(response)
+
+          def steam(key):
+              params = dict(key=key, steamid='76561198031248113')
+              base = 'https://api.steampowered.com/IPlayerService/'
+              recent = get(base+'GetRecentlyPlayedGames/v1/', **params)['response']
+              games = recent.get('games', [])
+              lines = []
+              if games:
+                  top = max(games, key=lambda g:g['playtime_2weeks'])
+                  minutes = sum(g['playtime_2weeks'] for g in games)
+                  lines = ['Most played · 2 weeks — '+top['name'],
+                           f'{minutes//60}h {minutes%60}m played in 2 weeks']
+              owned = get(base+'GetOwnedGames/v1/', **params)['response']
+              if 'game_count' in owned:
+                  lines.append(f"{owned['game_count']:,} games owned")
+              return lines
+
+          def retro(key):
+              games = get('https://retroachievements.org/API/API_GetUserRecentlyPlayedGames.php',
+                          y=key, u='statticus19', c=1)
+              if not games:
+                  return []
+              g = games[0]
+              lines = ['Last played — '+g['Title'], 'Platform — '+g['ConsoleName']]
+              if g['NumPossibleAchievements']:
+                  lines.append(f"{g['NumAchieved']}/{g['NumPossibleAchievements']} achievements")
+              return lines
+
+          path = Path('stats.json')
+          data = json.loads(path.read_text()) if path.exists() else {}
+          failed = []
+          for service, secret in [(steam,'STEAM_API_KEY'), (retro,'RA_API_KEY')]:
+              name = service.__name__
+              if not os.getenv(secret):
+                  data.pop(name, None)
+                  continue
+              try:
+                  data[name] = service(os.environ[secret])
+              except Exception:
+                  failed.append(name)
+                  print('::warning::Could not refresh '+name)
+          if data or path.exists():
+              path.write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n')
+          if failed:
+              raise SystemExit(1)
+      - name: Publish changed stats
+        if: success() || failure()
+        run: |
+          test -f stats.json || exit 0
+          git add stats.json
+          git diff --cached --quiet && exit 0
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Refresh gaming stats"
+          git push origin HEAD:refs/heads/gaming-data
