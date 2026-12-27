@@ -40,29 +40,57 @@ jobs:
 
           def steam(key):
               params = dict(key=key, steamid='76561198031248113')
-              base = 'https://api.steampowered.com/IPlayerService/'
-              recent = get(base+'GetRecentlyPlayedGames/v1/', **params)['response']
-              games = recent.get('games', [])
-              lines = []
-              if games:
-                  top = max(games, key=lambda g:g['playtime_2weeks'])
-                  minutes = sum(g['playtime_2weeks'] for g in games)
-                  lines = ['Most played · 2 weeks — '+top['name'],
-                           f'{minutes//60}h {minutes%60}m played in 2 weeks']
-              owned = get(base+'GetOwnedGames/v1/', **params)['response']
-              if 'game_count' in owned:
-                  lines.append(f"{owned['game_count']:,} games owned")
+              owned = get('https://api.steampowered.com/IPlayerService/GetOwnedGames/v1/',
+                          include_appinfo=1, include_played_free_games=1, **params)['response']
+              games = sorted((g for g in owned.get('games', []) if g.get('rtime_last_played')),
+                             key=lambda g: g['rtime_last_played'], reverse=True)
+              if not games:
+                  raise ValueError()
+              lines = ['Last played — '+games[0]['name']]
+              latest = 0
+              import time
+              from urllib.error import HTTPError
+              deadline = time.monotonic()+95
+              for game in games:
+                  # Older sessions cannot normally contain a newer unlock.
+                  if game['rtime_last_played'] < latest:
+                      break
+                  if time.monotonic() > deadline:
+                      raise TimeoutError()
+                  try:
+                      stats = get('https://api.steampowered.com/ISteamUserStats/GetPlayerAchievements/v1/',
+                                  appid=game['appid'], l='english', **params)['playerstats']
+                  except HTTPError as e:
+                      if e.code == 400:  # No stats for this app
+                          continue
+                      raise
+                  for item in stats.get('achievements', []):
+                      if item.get('achieved') and item.get('unlocktime',0)>latest:
+                          latest = item['unlocktime']
+                          label = item.get('name') or item['apiname']
+                          unlock = label+' · '+game['name']
+              if latest:
+                  lines.append('Last unlock — '+unlock)
               return lines
 
           def retro(key):
-              games = get('https://retroachievements.org/API/API_GetUserRecentlyPlayedGames.php',
-                          y=key, u='statticus19', c=1)
-              if not games:
-                  return []
-              g = games[0]
-              lines = ['Last played — '+g['Title'], 'Platform — '+g['ConsoleName']]
-              if g['NumPossibleAchievements']:
-                  lines.append(f"{g['NumAchieved']}/{g['NumPossibleAchievements']} achievements")
+              params = dict(y=key, u='statticus19')
+              base = 'https://retroachievements.org/API/'
+              games = get(base+'API_GetUserRecentlyPlayedGames.php', c=1, **params)
+              lines = []
+              if games:
+                  g = games[0]
+                  lines.append(f"Last played — {g['Title']} ({g['ConsoleName']})")
+              summary = get(base+'API_GetUserSummary.php', a=5, g=5, **params)
+              def awards(obj):
+                  if isinstance(obj, dict) and 'DateAwarded' in obj:
+                      yield obj
+                  elif isinstance(obj, (dict, list)):
+                      for v in (obj.values() if isinstance(obj, dict) else obj):
+                          yield from awards(v)
+              last = max(awards(summary['RecentAchievements']), key=lambda a:a['DateAwarded'], default=None)
+              if last:
+                  lines.append(f"Last unlock — {last['Title']} · {last['GameTitle']}")
               return lines
 
           path = Path('stats.json')
