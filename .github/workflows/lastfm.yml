@@ -1,5 +1,8 @@
 name: Last.fm listening stats
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/lastfm.yml']
   workflow_dispatch:
   schedule:
     - cron: '8,23,38,53 * * * *'
@@ -38,14 +41,12 @@ jobs:
               return row['name'] + ' — ' + row['artist'][field]
           
           try:
-              recent = rows('getrecenttracks','recenttracks','track')
               artists = rows('gettopartists','topartists','artist',period='7day')
               songs = rows('gettoptracks','toptracks','track',period='7day')
-              public = dict(recent=next((track(t,'#text') for t in recent if t.get('date')), None),
-                            artist=artists[0]['name'] if artists else None,
+              public = dict(artist=artists[0]['name'] if artists else None,
                             song=track(songs[0],'name') if songs else None)
               payload = json.dumps(public, ensure_ascii=False)
-              if key in payload or not public['recent']:
+              if key in payload:
                   raise ValueError()
               with open('listening.json','w') as out:
                   out.write(payload+'\n')
