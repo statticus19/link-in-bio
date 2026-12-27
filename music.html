@@ -25,7 +25,7 @@
 (()=>{
  const line=document.querySelector('#listening-stat')
  const motion=matchMedia('(prefers-reduced-motion: reduce)')
- const source='https://raw.githubusercontent.com/statticus19/link-in-bio/lastfm-data/listening.json'
+ const source='https://raw.githubusercontent.com/statticus19/link-in-bio/lastfm-data/listening.json?v=recent1'
  let rows=[],i=0,timer
  function render(slide=false){
    clearTimeout(timer)
@@ -59,20 +59,31 @@
    },Math.max(7000,duration+4000))
  }
  motion.onchange=()=>{if(rows.length)render()}
+ let retry,loading=false,updated=0
  async function refresh(){
+   if(loading)return
+   loading=true
+   clearTimeout(retry)
    try{
-     const response=await fetch(source,{referrerPolicy:'no-referrer',credentials:'omit'})
-     if(!response.ok)return
+     const response=await fetch(source,{cache:'no-cache',referrerPolicy:'no-referrer',credentials:'omit'})
+     if(!response.ok)throw Error()
      const data=await response.json()
+     if(!data.recent)throw Error()
+     updated=Date.now()
      const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Chicago'}).format(new Date())
      const next=[['Last played',data.recent],['Top artist this week',data.artist],
        ['On this day last year',data.day===today?data.throwback:null]]
        .filter(([,v])=>typeof v==='string'&&v.trim())
      if(!next.length){clearTimeout(timer);rows=[];line.textContent='See my recent tracks';line.title='';return}
-     rows=next;i=0;render()
-   }catch{}
+     if(JSON.stringify(rows)!==JSON.stringify(next)){rows=next;i=0;render()}
+   }catch{
+     retry=setTimeout(()=>{if(!document.hidden)refresh()},60000)
+   }finally{loading=false}
  }
  refresh()
+ document.addEventListener('visibilitychange',()=>{
+   if(!document.hidden && Date.now()-updated>60000)refresh()
+ })
  setInterval(()=>{if(!document.hidden)refresh()},900000)
 
 })()
