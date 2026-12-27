@@ -90,7 +90,8 @@ jobs:
                           yield from awards(v)
               last = max(awards(summary['RecentAchievements']), key=lambda a:a['DateAwarded'], default=None)
               if last:
-                  lines.append(f"Last unlock — {last['Title']} · {last['GameTitle']}")
+                  game = get(base+'API_GetGame.php', y=key, i=last['GameID'])
+                  lines.append(f"Last unlock — {last['Title']} · {last['GameTitle']} ({game['ConsoleName']})")
               return lines
 
           path = Path('stats.json')
