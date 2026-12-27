@@ -26,36 +26,52 @@
  const line=document.querySelector('#listening-stat')
  const motion=matchMedia('(prefers-reduced-motion: reduce)')
  const source='https://raw.githubusercontent.com/statticus19/link-in-bio/lastfm-data/listening.json'
- let rows=[],i=0
- function render(){
+ let rows=[],i=0,timer
+ function render(slide=false){
+   clearTimeout(timer)
    const [label,value]=rows[i]
-   const tag=document.createElement('strong')
+   const row=document.createElement('span'),tag=document.createElement('strong')
+   row.style.cssText='display:block;width:max-content'
    tag.style.color='#dfef9d'
    tag.textContent=label+' · '
-   line.replaceChildren(tag,value)
-   line.title=label+' · '+value
+   row.append(tag,value)
+   const old=line.firstElementChild
+   line.style.position='relative'
+   line.style.whiteSpace=motion.matches?'normal':'nowrap'
+   row.style.width=motion.matches?'auto':'max-content'
+   line.replaceChildren(row)
+   line.title=row.textContent
+   if(slide && old && !motion.matches){
+     old.style.position='absolute'
+     old.style.top='0'
+     old.setAttribute('aria-hidden','true')
+     line.append(old)
+     const opts={duration:750,easing:'ease-in-out'}
+     old.animate([{translate:'0 0'},{translate:'0 -100%'}],opts).onfinish=()=>old.remove()
+     row.animate([{translate:'0 100%'},{translate:'0 0'}],opts)
+   }
+   const extra=Math.max(0,row.offsetWidth-line.clientWidth)
+   const duration=motion.matches?0:extra*30
+   if(duration)row.animate([{transform:'none'},{transform:'translateX(-'+extra+'px)'}],{delay:1900,duration,fill:'forwards'})
+   if(rows.length>1)timer=setTimeout(()=>{
+     i=(i+1)%rows.length
+     render(true)
+   },Math.max(7000,duration+4000))
  }
+ motion.onchange=()=>{if(rows.length)render()}
  async function refresh(){
    try{
      const response=await fetch(source,{referrerPolicy:'no-referrer',credentials:'omit'})
      if(!response.ok)return
      const data=await response.json()
-     const next=[['Last played',data.recent],['Top artist this week',data.artist],['Top song this week',data.song]]
+     const next=[['Top song this week',data.song],['Top artist this week',data.artist]]
        .filter(([,v])=>typeof v==='string'&&v.trim())
-     if(!next.length)return
+     if(!next.length){clearTimeout(timer);rows=[];line.textContent='See my recent tracks';line.title='';return}
      rows=next;i=0;render()
    }catch{}
  }
  refresh()
  setInterval(()=>{if(!document.hidden)refresh()},900000)
- setInterval(()=>{
-   if(document.hidden||rows.length<2)return
-   const change=()=>{i=(i+1)%rows.length;render()}
-   if(motion.matches||!line.animate){change();return}
-   line.animate([{opacity:1},{opacity:0}],{duration:300}).onfinish=()=>{
-     change()
-     line.animate([{opacity:0},{opacity:1}],{duration:350})
-   }
- },7000)
+
 })()
 </script></html>
