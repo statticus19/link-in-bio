@@ -64,7 +64,9 @@
      const response=await fetch(source,{referrerPolicy:'no-referrer',credentials:'omit'})
      if(!response.ok)return
      const data=await response.json()
-     const next=[['Top song this week',data.song],['Top artist this week',data.artist]]
+     const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Chicago'}).format(new Date())
+     const next=[['Last played',data.recent],['Top artist this week',data.artist],
+       ['On this day last year',data.day===today?data.throwback:null]]
        .filter(([,v])=>typeof v==='string'&&v.trim())
      if(!next.length){clearTimeout(timer);rows=[];line.textContent='See my recent tracks';line.title='';return}
      rows=next;i=0;render()
