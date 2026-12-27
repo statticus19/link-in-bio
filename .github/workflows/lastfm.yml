@@ -37,14 +37,29 @@ jobs:
               with urlopen(request, timeout=18) as response:
                   return json.load(response)[group][item]
           
-          def track(row, field):
-              return row['name'] + ' — ' + row['artist'][field]
-          
+          from datetime import datetime, timedelta
+          from zoneinfo import ZoneInfo
+
+          def latest(start=0, end=None):
+              bounds = {'from': start - 1, 'to': end} if end else {}
+              for row in rows('getrecenttracks','recenttracks','track',**bounds):
+                  stamp = int(row.get('date',{}).get('uts',-1))
+                  if stamp >= start and (end is None or stamp < end):
+                      return row['name'] + ' — ' + row['artist']['#text']
+              return None
+
           try:
+              today = datetime.now(ZoneInfo('America/Chicago')).replace(hour=0,minute=0,second=0,microsecond=0)
+              recent = latest()
               artists = rows('gettopartists','topartists','artist',period='7day')
-              songs = rows('gettoptracks','toptracks','track',period='7day')
-              public = dict(artist=artists[0]['name'] if artists else None,
-                            song=track(songs[0],'name') if songs else None)
+              public = dict(recent=recent, artist=artists[0]['name'] if artists else None)
+              if (today.month,today.day) != (2,29):
+                  day = today.replace(year=today.year-1)
+                  try:
+                      public['throwback'] = latest(int(day.timestamp()),int((day+timedelta(days=1)).timestamp()))
+                      public['day'] = today.strftime('%Y-%m-%d')
+                  except Exception:
+                      print('Historical data unavailable; skipping throwback.')
               payload = json.dumps(public, ensure_ascii=False)
               if key in payload:
                   raise ValueError()
