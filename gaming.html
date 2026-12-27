@@ -37,7 +37,7 @@
 </style>
 <script>
 (async () => {
-  const url = 'https://raw.githubusercontent.com/statticus19/link-in-bio/gaming-data/stats.json';
+  const url = 'https://raw.githubusercontent.com/statticus19/link-in-bio/gaming-data/stats.json?v=1';
   const response = await fetch(url).catch(() => null);
   if (!response?.ok) return;
   const data = await response.json().catch(() => null);
