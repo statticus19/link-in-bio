@@ -9,7 +9,7 @@ const cardsByPage = {
     "Goodreads",
     "Gaming",
     "Socials",
-    "Payments",
+    "Support",
     "Favorites",
     "Projects",
     "Donate blood in Central Kentucky"
@@ -33,7 +33,7 @@ const cardsByPage = {
   ],
   "payments": [
     "PayPal",
-    "Zelle"
+    "Zelle", "Amazon Wish List", "Tovala"
   ]
 };
 const grid = document.querySelector('main');
