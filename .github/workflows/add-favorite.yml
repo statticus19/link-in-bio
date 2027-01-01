@@ -1,0 +1,126 @@
+name: Add a favorite
+on:
+  workflow_dispatch:
+    inputs:
+      category:
+        description: Category (More = additional albums outside the year-end carousel)
+        required: true
+        type: choice
+        options: [Albums, Books, Movies, Games, TV, Podcasts, More]
+      title:
+        description: Title
+        required: true
+        type: string
+      year:
+        description: Archive year (four digits)
+        required: true
+        type: string
+      credit:
+        description: Artist, author or other credit (optional)
+        type: string
+      cover:
+        description: Direct public HTTPS image URL (optional, JPG, PNG or WebP)
+        type: string
+      preview:
+        description: Preview only — show the entry in the run summary without saving
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ['.github/workflows/add-favorite.yml']
+
+permissions:
+  contents: write
+  pages: write
+jobs:
+  add:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install image support
+        if: inputs.cover != '' || github.event_name == 'push'
+        run: python3 -m pip install --quiet Pillow
+      - name: Prepare entry
+        shell: python
+        env:
+          TITLE: ${{ inputs.title }}
+          CREDIT: ${{ inputs.credit }}
+          CATEGORY: ${{ inputs.category }}
+          YEAR: ${{ inputs.year }}
+          COVER: ${{ inputs.cover }}
+          PREVIEW: ${{ inputs.preview }}
+        run: |
+          import os, json, re, base64, io, subprocess, socket, ipaddress
+          from pathlib import Path
+          from urllib.parse import urlsplit
+          test = os.environ['GITHUB_EVENT_NAME'] == 'push'
+          preview = test or os.environ['PREVIEW'] == 'true'
+          title, credit, category, year, url = [os.environ[k].strip() for k in ('TITLE','CREDIT','CATEGORY','YEAR','COVER')]
+          if test:
+              title, credit, category, year, url = 'Form check', '', 'Games', '2000', ''
+          if not title or len(title)>300 or len(credit)>200 or not re.fullmatch('[1-9][0-9]{3}', year):
+              raise SystemExit('Enter a title and a four-digit year. Limit titles to 300 characters and credits to 200.')
+          if category not in ('Albums','Books','Movies','Games','TV','Podcasts','More'):
+              raise SystemExit('Choose an available category.')
+          path = Path('favorites.json')
+          db = json.loads(path.read_text())
+          bucket = db.setdefault(year,{})
+          def norm(s):
+              return ' '.join(s.casefold().split())
+          related = ['Albums','More'] if category in ('Albums','More') else [category]
+          for key in related:
+              for old in bucket.get(key,[]):
+                  if norm(old['title']) == norm(title) and (not credit or not old.get('artist') or norm(old['artist']) == norm(credit)):
+                      raise SystemExit('Already listed in '+key+' for '+year+'. No changes made.')
+          item = {'title':title}
+          if credit:
+              item['artist'] = credit
+          bucket.setdefault(category,[]).append(item)
+          if url or test:
+              from PIL import Image, ImageOps
+              if test:
+                  im = Image.open('blackbird.png')
+              else:
+                  parts = urlsplit(url)
+                  host = parts.hostname or ''
+                  if parts.scheme!='https' or not re.fullmatch('[a-z0-9.-]+',host) or parts.netloc.lower()!=host or '\\' in url or parts.query or parts.fragment:
+                      raise SystemExit('Use a public HTTPS image link without parameters, or leave the cover blank.')
+                  ips = [a[4][0] for a in socket.getaddrinfo(host,443,socket.AF_INET)]
+                  if not ips or not all(ipaddress.ip_address(ip).is_global and not ipaddress.ip_address(ip).is_multicast for ip in ips):
+                      raise SystemExit('Use a public image host.')
+                  result = subprocess.run(['curl','-q','-fs','--max-time','20','--max-filesize','10485760','--resolve',host+':443:'+ips[0],'--',url],capture_output=True)
+                  if result.returncode:
+                      raise SystemExit('Image download failed. Use a direct image under 10 MB or leave it blank.')
+                  Image.MAX_IMAGE_PIXELS = 16000000
+                  im = Image.open(io.BytesIO(result.stdout),formats=['JPEG','PNG','WEBP'])
+              im = ImageOps.exif_transpose(im)
+              im.thumbnail((600,800))
+              buf = io.BytesIO()
+              im.convert('RGBA').save(buf,'WEBP',quality=85)
+              group = 'games' if category=='Games' else year
+              file = Path('art')/(group+'.json')
+              images = json.loads(file.read_text()) if file.exists() else {}
+              if title in images:
+                  raise SystemExit('Artwork exists for this title. Leave the cover blank to reuse it.')
+              images[title] = 'data:image/webp;base64,'+base64.b64encode(buf.getvalue()).decode()
+              file.write_text(json.dumps(images,ensure_ascii=False,separators=(',',':')))
+          path.write_text(json.dumps(db,indent=2,ensure_ascii=False))
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:
+              print('### '+('Preview only' if preview else 'Favorite prepared'),file=out)
+              print('\n    '+year+' / '+category+' / '+' '.join((title+' — '+credit if credit else title).split()),file=out)
+              print('\n[View archive](https://matthewtrodglen.com/favorites.html?year='+year+')',file=out)
+      - name: Save on main
+        if: github.event_name == 'workflow_dispatch' && inputs.preview == false
+        run: |
+          git add favorites.json art/
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Add favorite via form'
+          git push origin HEAD:main
+      - name: Rebuild GitHub Pages
+        if: github.event_name == 'workflow_dispatch' && inputs.preview == false
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
